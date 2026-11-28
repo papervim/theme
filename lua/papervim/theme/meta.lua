@@ -1,0 +1,59 @@
+---@meta _
+
+---@class papervim.theme.template: papervim.theme.palette
+---@field fg integer normal
+---@field inactive integer menu, tabline
+---@field nontext integer nontext, number
+---
+---@field bg integer normal
+---@field float integer floating window, tabline, statusline, menu
+---@field cursorline integer cursorline
+---@field hovered integer inlay hint, menu selected
+---@field highlight integer lsp reference
+---
+---@field primary integer title, cursor line number, match, cursor, visual
+---@field secondary integer question, special, escape
+---@field third integer search
+---
+---@field directory integer
+---@field path integer
+---@field regex integer
+---@field number integer
+---@field string integer
+---@field character integer
+---@field keyword integer
+---@field type integer
+---@field constant integer
+---@field module integer
+---@field function integer
+---@field parameter integer
+---@field member integer
+---@field comment integer
+---@field document integer
+---@field operator integer
+---@field delimiter integer
+---@field macro integer
+---@field meta integer attribute, decorator
+---
+---@field error integer
+---@field warn integer
+---@field info integer
+---@field hint integer
+---@field ok integer
+---
+---@field added integer
+---@field changed integer
+---@field removed integer
+
+---@class papervim.theme.palette
+---@field red integer
+---@field orange integer
+---@field yellow integer
+---@field green integer
+---@field cyan integer
+---@field blue integer
+---@field purple integer
+---@field pink integer
+---@field black integer
+---@field white integer
+---@field gray integer
