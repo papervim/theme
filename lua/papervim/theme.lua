@@ -1,15 +1,24 @@
 ---@class papervim.theme.opts
----@field override? table<string, fun(template: papervim.theme.template): table<string, vim.api.keyset.highlight>>
+---@field override? table<string, (fun(template: papervim.theme.template): table<string, vim.api.keyset.highlight>)?>
 
 ---@type papervim.theme.opts
 local config = {
   override = {}
 }
 
----@param x integer
----@param y integer
----@param t integer
+---@param color papervim.theme.color
+local hex = function(color)
+  if type(color) == "string" then return vim.api.nvim_get_color_by_name(color) end
+  return color
+end
+
+---@param x papervim.theme.color
+---@param y papervim.theme.color
+---@param t papervim.theme.color
 local mix = function(x, y, t)
+  local x = hex(x)
+  local y = hex(y)
+
   local r1 = bit.band(bit.rshift(x, 16), 0xFF)
   local g1 = bit.band(bit.rshift(x, 8), 0xFF)
   local b1 = bit.band(x, 0xFF)
@@ -31,7 +40,7 @@ local mix = function(x, y, t)
 end
 
 ---@param palette papervim.theme.palette
----@return integer[]
+---@return papervim.theme.color[]
 local function ansi(palette)
   local colors = {
     palette.black,
@@ -53,11 +62,16 @@ end
 ---@field name? string
 ---@field template papervim.theme.template
 ---@field ansi? integer[]
----@field override? table<string, vim.api.keyset.highlight>
+---@field override? fun(template: papervim.theme.template): table<string, vim.api.keyset.highlight>
 
 ---@param args papervim.theme.args
 local function use(args)
   local t = args.template
+
+  local user_override = config.override[args.name or vim.g.colors_name]
+  local user_overrided = user_override and user_override(t) or {}
+  local local_overrided = args.override and args.override(t) or {}
+  local overrided = vim.tbl_extend("force", local_overrided, user_overrided)
 
   ---@type table<string, vim.api.keyset.highlight>
   local values = {
@@ -313,19 +327,13 @@ local function use(args)
     DropBarIconKindMarkdownH6 = { fg = t.primary },
   }
 
-  local override = args.override or {}
-  local user_override = config.override[args.name or vim.g.colors_name]
-  if user_override then
-    override = vim.tbl_extend("force", override, user_override(t))
-  end
-
-  local merged = vim.tbl_deep_extend("force", values, override)
+  local merged = vim.tbl_deep_extend("force", values, overrided)
   for name, val in pairs(merged) do
     vim.api.nvim_set_hl(0, name, val)
   end
 
   for idx, color in ipairs(args.ansi or ansi(t)) do
-    vim.g["terminal_color_" .. idx - 1] = ("#%06X"):format(color)
+    vim.g["terminal_color_" .. idx - 1] = type(color) == "number" and ("#%06X"):format(color) or color
   end
 end
 

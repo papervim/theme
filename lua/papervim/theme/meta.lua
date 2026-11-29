@@ -1,59 +1,61 @@
 ---@meta _
 
+---@alias papervim.theme.color integer | string
+
 ---@class papervim.theme.template: papervim.theme.palette
----@field fg integer normal
----@field inactive integer menu, tabline
----@field nontext integer nontext, number
+---@field fg papervim.theme.color normal
+---@field inactive papervim.theme.color menu, tabline
+---@field nontext papervim.theme.color nontext, number
 ---
----@field bg integer normal
----@field float integer floating window, tabline, statusline, menu
----@field cursorline integer cursorline
----@field hovered integer inlay hint, menu selected
----@field highlight integer lsp reference
+---@field bg papervim.theme.color normal
+---@field float papervim.theme.color floating window, tabline, statusline, menu
+---@field cursorline papervim.theme.color cursorline
+---@field hovered papervim.theme.color inlay hint, menu selected
+---@field highlight papervim.theme.color lsp reference
 ---
----@field primary integer title, cursor line number, match, cursor, visual
----@field secondary integer question, special, escape
----@field third integer search
+---@field primary papervim.theme.color title, cursor line number, match, cursor, visual
+---@field secondary papervim.theme.color question, special, escape
+---@field third papervim.theme.color search
 ---
----@field directory integer
----@field path integer
----@field regex integer
----@field number integer
----@field string integer
----@field character integer
----@field keyword integer
----@field type integer
----@field constant integer
----@field module integer
----@field function integer
----@field parameter integer
----@field member integer
----@field comment integer
----@field document integer
----@field operator integer
----@field delimiter integer
----@field macro integer
----@field meta integer attribute, decorator
+---@field directory papervim.theme.color
+---@field path papervim.theme.color
+---@field regex papervim.theme.color
+---@field number papervim.theme.color
+---@field string papervim.theme.color
+---@field character papervim.theme.color
+---@field keyword papervim.theme.color
+---@field type papervim.theme.color
+---@field constant papervim.theme.color
+---@field module papervim.theme.color
+---@field function papervim.theme.color
+---@field parameter papervim.theme.color
+---@field member papervim.theme.color
+---@field comment papervim.theme.color
+---@field document papervim.theme.color
+---@field operator papervim.theme.color
+---@field delimiter papervim.theme.color
+---@field macro papervim.theme.color
+---@field meta papervim.theme.color attribute, decorator
 ---
----@field error integer
----@field warn integer
----@field info integer
----@field hint integer
----@field ok integer
+---@field error papervim.theme.color
+---@field warn papervim.theme.color
+---@field info papervim.theme.color
+---@field hint papervim.theme.color
+---@field ok papervim.theme.color
 ---
----@field added integer
----@field changed integer
----@field removed integer
+---@field added papervim.theme.color
+---@field changed papervim.theme.color
+---@field removed papervim.theme.color
 
 ---@class papervim.theme.palette
----@field red integer
----@field orange integer
----@field yellow integer
----@field green integer
----@field cyan integer
----@field blue integer
----@field purple integer
----@field pink integer
----@field black integer
----@field white integer
----@field gray integer
+---@field red papervim.theme.color
+---@field orange papervim.theme.color
+---@field yellow papervim.theme.color
+---@field green papervim.theme.color
+---@field cyan papervim.theme.color
+---@field blue papervim.theme.color
+---@field purple papervim.theme.color
+---@field pink papervim.theme.color
+---@field black papervim.theme.color
+---@field white papervim.theme.color
+---@field gray papervim.theme.color

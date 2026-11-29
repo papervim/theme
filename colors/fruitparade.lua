@@ -129,8 +129,10 @@ local template = {
 
 theme.use {
   template = template,
-  override = {
-    Cursor = { bg = accents.dragon_fruit },
-    Visual = { bg = theme.mix(accents.dragon_fruit, template.highlight, 0.8) },
-  },
+  override = function(template)
+    return {
+      Cursor = { bg = accents.dragon_fruit },
+      Visual = { bg = theme.mix(accents.dragon_fruit, template.highlight, 0.8) },
+    }
+  end,
 }
