@@ -1,3 +1,11 @@
+---@class papervim.theme.opts
+---@field override? table<string, fun(template: papervim.theme.template): table<string, vim.api.keyset.highlight>>
+
+---@type papervim.theme.opts
+local config = {
+  override = {}
+}
+
 ---@param x integer
 ---@param y integer
 ---@param t integer
@@ -42,6 +50,7 @@ local function ansi(palette)
 end
 
 ---@class papervim.theme.args
+---@field name? string
 ---@field template papervim.theme.template
 ---@field ansi? integer[]
 ---@field override? table<string, vim.api.keyset.highlight>
@@ -304,7 +313,13 @@ local function use(args)
     DropBarIconKindMarkdownH6 = { fg = t.primary },
   }
 
-  local merged = vim.tbl_deep_extend("force", values, args.override or {})
+  local override = args.override or {}
+  local user_override = config.override[args.name or vim.g.colors_name]
+  if user_override then
+    override = vim.tbl_extend("force", override, user_override(t))
+  end
+
+  local merged = vim.tbl_deep_extend("force", values, override)
   for name, val in pairs(merged) do
     vim.api.nvim_set_hl(0, name, val)
   end
@@ -313,14 +328,6 @@ local function use(args)
     vim.g["terminal_color_" .. idx - 1] = ("#%06X"):format(color)
   end
 end
-
----@class papervim.theme.opts
----@field override? table<string, table<string, vim.api.keyset.highlight>>
-
----@type papervim.theme.opts
-local config = {
-  override = {}
-}
 
 return {
   use = use,
@@ -331,10 +338,5 @@ return {
     if opts then
       config = vim.tbl_deep_extend("force", config, opts)
     end
-  end,
-  ---@param colorscheme string
-  ---@param override table<string, vim.api.keyset.highlight>
-  override = function(colorscheme, override)
-    return vim.tbl_deep_extend("force", override, config.override[colorscheme] or {})
   end,
 }

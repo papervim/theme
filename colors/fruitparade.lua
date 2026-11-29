@@ -129,8 +129,8 @@ local template = {
 
 theme.use {
   template = template,
-  override = theme.override("fruitparade", {
+  override = {
     Cursor = { bg = accents.dragon_fruit },
     Visual = { bg = theme.mix(accents.dragon_fruit, template.highlight, 0.8) },
-  }),
+  },
 }
