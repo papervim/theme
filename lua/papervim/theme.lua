@@ -1,9 +1,9 @@
 ---@class papervim.theme.opts
----@field override? table<string, (fun(template: papervim.theme.template): table<string, vim.api.keyset.highlight>)?>
+---@field override? fun(template: papervim.theme.template, name: string): table<string, vim.api.keyset.highlight>
 
 ---@type papervim.theme.opts
 local config = {
-  override = {}
+  override = function() return {} end
 }
 
 ---@param color papervim.theme.color
@@ -68,8 +68,9 @@ end
 local function use(args)
   local t = args.template
 
-  local user_override = config.override[args.name or vim.g.colors_name]
-  local user_overrided = user_override and user_override(t) or {}
+  local name = args.name or vim.g.colors_name
+
+  local user_overrided = config.override(t, name)
   local local_overrided = args.override and args.override(t) or {}
   local overrided = vim.tbl_extend("force", local_overrided, user_overrided)
 
